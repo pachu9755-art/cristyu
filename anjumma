@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Envelope */
+.envelope {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+.envelope img {
+    width: 180px;
+}
+
+/* Heart */
+.heart {
+    position: absolute;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 70px;
+    display: none;
+    animation: crack 2s forwards;
+}
+
+@keyframes crack {
+    0% {transform: translateX(-50%) scale(1);}
+    50% {transform: translateX(-50%) scale(1.5);}
+    100% {transform: translateX(-50%) rotate(25deg); opacity: 0;}
+}
+
+/* Message */
+#message {
+    display: none;
+    position: absolute;
+    top: 20%;
+    width: 100%;
+    padding: 20px;
+    font-size: 20px;
+    white-space: pre-line;
+}
+
+/* Rain */
+.rain {
+    position: fixed;
+    width: 1px;
+    height: 100px;
+    background: rgba(255,255,255,0.2);
+    animation: rain linear infinite;
+}
+
+@keyframes rain {
+    to {transform: translateY(100vh);}
+}
+
+/* Photos */
+#photos {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: none;
+}
+
+#photos img {
+    width: 80%;
+    max-width: 300px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="bgmusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Envelope -->
+<div class="envelope" onclick="openLetter()">
+    <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png">
+    <p>Tap to open 💌</p>
+</div>
+
+<!-- Heart -->
+<div class="heart" id="heart">💔</div>
+
+<!-- Message -->
+<div id="message"></div>
+
+<!-- Photos -->
+<div id="photos">
+    <img id="slide">
+</div>
+
+<script>
+
+// Rain effect
+for(let i=0;i<50;i++){
+    let drop = document.createElement("div");
+    drop.className = "rain";
+    drop.style.left = Math.random()*100+"vw";
+    drop.style.animationDuration = (Math.random()*1+0.5)+"s";
+    document.body.appendChild(drop);
+}
+
+// Your message
+let text = "Anjumma...\n\nIam sorry.\nEni ith avarthikkilla.\n\nEnikk ninne nallonam miss cheyyunnu.\n\nSeriously, enikk ninnodulla aduppam vere aarodum njan kanichittilla.\nEnikk entha sankadam undengilum njan ninnod thanne parayaarundu.\n\nBut ann nee angane poyappo,\nenikk nallonam vishamam aayi...\nEntha prashnam kondaanennu enikk ariyilla.\n\nEni njan angane avarthikkilla.\n\nNjan ninne nallonam miss cheyyum...\n\nI lub youuuu 😖";
+
+let i = 0;
+
+// Photos (replace later if needed)
+let images = [
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg"
+];
+
+let index = 0;
+
+// Main function
+function openLetter() {
+    document.querySelector(".envelope").style.display = "none";
+
+    // Start music
+    document.getElementById("bgmusic").play();
+
+    let heart = document.getElementById("heart");
+    heart.style.display = "block";
+
+    setTimeout(() => {
+        heart.style.display = "none";
+        showMessage();
+        startSlideshow();
+    }, 2000);
+}
+
+// Typing effect
+function showMessage() {
+    let msg = document.getElementById("message");
+    msg.style.display = "block";
+
+    function typing() {
+        if (i < text.length) {
+            msg.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 40);
+        }
+    }
+    typing();
+}
+
+// Slideshow
+function startSlideshow() {
+    let photoBox = document.getElementById("photos");
+    let slide = document.getElementById("slide");
+
+    photoBox.style.display = "block";
+
+    setInterval(() => {
+        slide.src = images[index];
+        index = (index + 1) % images.length;
+    }, 2000);
+}
+
+</script>
+
+</body>
+</html>
